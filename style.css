@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101725;
+  color: #edf2fb;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+header { padding: 1.5rem; }
+h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); }
+header p { margin: .25rem 0 0; color: #c8d4e5; }
+.scene {
+  position: relative;
+  min-height: 300px;
+  height: 55vh;
+  overflow: hidden;
+  /* Сверху небо, внизу обочина и дорога. */
+  background:
+    repeating-linear-gradient(90deg, #cdd7e6 0 45px, transparent 45px 90px) bottom 25px left / 100% 3px no-repeat,
+    radial-gradient(circle at 75% 30%, #ffdb94 0 32px, transparent 33px),
+    linear-gradient(to top, #263248 0 67px, #647a8f 67px 71px, transparent 71px),
+    linear-gradient(160deg, #283957, #696b96);
+}
+.truck {
+  position: absolute;
+  bottom: 60px;
+  width: 200px;
+  height: 84px;
+  /* После анимации правая грань машины остаётся в 50 px от края. */
+  left: calc(100% - 250px);
+  animation: arrive 2.7s ease-out both;
+}
+.truck::before {
+  content: "";
+  position: absolute;
+  inset: auto auto 15px 0;
+  width: 132px;
+  height: 58px;
+  border: 3px solid #502f2f;
+  border-radius: 6px 6px 3px 3px;
+  background:
+    linear-gradient(to bottom, transparent 75%, #a04735 75%),
+    repeating-linear-gradient(90deg, #e46c48 0 14px, #d86140 14px 17px);
+}
+.cabin {
+  position: absolute;
+  right: 0;
+  bottom: 15px;
+  width: 66px;
+  height: 51px;
+  border: 3px solid #502f2f;
+  border-radius: 8px 26px 4px 4px;
+  background: linear-gradient(130deg, #a5e3eb 37%, #6eb4c6 39% 57%, #17455d 59%) 7px 5px / 40px 18px no-repeat, #f8a84a;
+}
+.cabin::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 7px;
+  width: 10px;
+  height: 6px;
+  border-radius: 3px 0 0 3px;
+  background: #fff3ad;
+}
+.truck::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  width: 30px;
+  height: 30px;
+  border: 7px solid #182130;
+  border-radius: 50%;
+  background: #91a1b3;
+  box-shadow: 124px 0 0 -7px #91a1b3, 124px 0 0 #182130;
+}
+@keyframes arrive {
+  from { left: -200px; }
+  to { left: calc(100% - 250px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .truck { animation: none; }
+}
